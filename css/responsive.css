@@ -1,0 +1,9 @@
+/* Responsive breakpoints */
+@media (max-width: 1200px) {
+  .kpi-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 768px) {
+  .kpi-grid { grid-template-columns: 1fr; }
+  .app-main { padding: 12px; }
+  .toolbar { flex-direction: column; align-items: stretch; }
+}

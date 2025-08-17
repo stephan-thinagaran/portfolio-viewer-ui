@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Portfolio Viewer</title>
+    <meta name="description" content="SPA to view Zerodha and Groww investments" />
+    <link rel="stylesheet" href="./css/main.css" />
+    <link rel="stylesheet" href="./css/components.css" />
+    <link rel="stylesheet" href="./css/responsive.css" />
+    <!-- Libraries via CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="brand">📊 Portfolio Viewer</div>
+      <nav class="app-nav">
+        <a href="#/upload">Upload</a>
+        <a href="#/dashboard">Dashboard</a>
+        <a href="#/holdings">Holdings</a>
+        <a href="#/analytics" class="disabled" title="Coming soon">Analytics</a>
+      </nav>
+    </header>
+    <main id="app" class="app-main" aria-live="polite"></main>
+    <footer class="app-footer">
+      <span>Client-side only • Data stays in your browser</span>
+      <span id="last-updated"></span>
+    </footer>
+
+    <!-- App scripts -->
+    <script src="./js/router.js"></script>
+    <script src="./js/data/csvGenerator.js"></script>
+    <script src="./js/data/portfolioStoreMemory.js"></script>
+    <script src="./js/data/fileProcessor.js"></script>
+    <script src="./js/data/specificFileProcessor.js"></script>
+    <script src="./js/components/upload.js"></script>
+    <script src="./js/components/dashboard.js"></script>
+    <script src="./js/components/holdings.js"></script>
+    <script src="./js/main.js"></script>
+  </body>
+  </html>

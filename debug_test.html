@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Debug Portfolio Viewer</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .debug { background: #f0f0f0; padding: 10px; margin: 10px 0; border: 1px solid #ccc; }
+        button { padding: 10px; margin: 5px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h1>Debug Portfolio Viewer</h1>
+    
+    <div class="debug">
+        <h3>Test File Upload</h3>
+        <input type="file" id="testFile" accept=".xlsx,.xls">
+        <button onclick="testFileProcessing()">Test Process File</button>
+    </div>
+    
+    <div class="debug">
+        <h3>Test Portfolio Store</h3>
+        <button onclick="testPortfolioStore()">Test Add Portfolio</button>
+        <button onclick="showPortfolioData()">Show Portfolio Data</button>
+        <button onclick="clearPortfolioData()">Clear Portfolio Data</button>
+    </div>
+    
+    <div id="results" class="debug">
+        <h3>Results</h3>
+        <pre id="output"></pre>
+    </div>
+
+    <!-- Load dependencies -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="js/data/fileProcessor.js"></script>
+    <script src="js/data/portfolioStoreMemory.js"></script>
+    
+    <script>
+        const output = document.getElementById('output');
+        
+        function log(message) {
+            console.log(message);
+            output.textContent += JSON.stringify(message, null, 2) + '\n\n';
+        }
+        
+        async function testFileProcessing() {
+            const fileInput = document.getElementById('testFile');
+            const file = fileInput.files[0];
+            
+            if (!file) {
+                log('No file selected');
+                return;
+            }
+            
+            try {
+                log(`Processing file: ${file.name}`);
+                const result = await fileProcessor.processFile(file);
+                log('File processing result:');
+                log(result);
+            } catch (error) {
+                log('File processing error:');
+                log(error.message);
+            }
+        }
+        
+        function testPortfolioStore() {
+            // Test with dummy data
+            const testRawData = [
+                ['Company', 'Quantity', 'Price', 'Market Value'],
+                ['HDFC Bank', '10', '1500', '15000'],
+                ['Reliance', '5', '2500', '12500']
+            ];
+            
+            const testHoldings = [
+                {
+                    companyName: 'HDFC Bank',
+                    quantity: 10,
+                    avgPrice: 1400,
+                    currentPrice: 1500,
+                    investedValue: 14000,
+                    marketValue: 15000,
+                    pnl: 1000,
+                    broker: 'test'
+                },
+                {
+                    companyName: 'Reliance',
+                    quantity: 5,
+                    avgPrice: 2400,
+                    currentPrice: 2500,
+                    investedValue: 12000,
+                    marketValue: 12500,
+                    pnl: 500,
+                    broker: 'test'
+                }
+            ];
+            
+            try {
+                log('Adding test portfolio to store...');
+                const result = portfolioStore.addPortfolio('test', testRawData, testHoldings);
+                log('Portfolio store result:');
+                log(result);
+            } catch (error) {
+                log('Portfolio store error:');
+                log(error.message);
+            }
+        }
+        
+        function showPortfolioData() {
+            const data = portfolioStore.data;
+            log('Current portfolio data:');
+            log(data);
+            
+            const summary = portfolioStore.getSummary();
+            log('Portfolio summary:');
+            log(summary);
+        }
+        
+        function clearPortfolioData() {
+            portfolioStore.clear();
+            log('Portfolio data cleared');
+            output.textContent = '';
+        }
+    </script>
+</body>
+</html>
