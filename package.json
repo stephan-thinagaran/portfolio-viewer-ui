@@ -1,0 +1,46 @@
+{
+  "name": "portfolio-viewer-ui",
+  "version": "2.0.0",
+  "description": "A full-stack portfolio management application with SQLite database storage",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "test": "node tests/run-tests.js",
+    "migrate": "node server/migrationManager.js",
+    "backup": "node scripts/backup-database.js",
+    "restore": "node scripts/restore-database.js"
+  },
+  "dependencies": {
+    "sqlite3": "^5.1.6",
+    "express": "^4.19.2",
+    "cors": "^2.8.5",
+    "multer": "^1.4.4"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "keywords": [
+    "portfolio",
+    "investment",
+    "zerodha",
+    "groww",
+    "excel",
+    "sqlite",
+    "dashboard",
+    "analytics"
+  ],
+  "author": "Stephan Thinagaran",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/stephan-thinagaran/portfolio-viewer-ui.git"
+  },
+  "bugs": {
+    "url": "https://github.com/stephan-thinagaran/portfolio-viewer-ui/issues"
+  },
+  "homepage": "https://github.com/stephan-thinagaran/portfolio-viewer-ui#readme"
+}

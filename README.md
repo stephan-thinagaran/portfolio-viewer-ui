@@ -1,15 +1,16 @@
 # Portfolio Viewer UI 📊
 
-A client-side portfolio management application that processes Excel files from brokers (Zerodha, Groww) and provides comprehensive portfolio visualization and analysis.
+A full-stack portfolio management application that processes Excel files from brokers (Zerodha, Groww) and provides comprehensive portfolio visualization and analysis with local SQLite database storage.
 
 ## ✨ Features
 
 - **Multi-Broker Support**: Zerodha Holdings & Groww Mutual Funds
 - **Smart Data Processing**: Automatic Excel parsing with business logic
 - **Interactive Dashboard**: Portfolio distribution, stock & mutual fund charts
-- **Unified Database**: Complete portfolio data in single CSV format
-- **Privacy-First**: All data stays in your browser - no server storage
+- **SQLite Database**: Local persistent storage with full SQL capabilities
+- **Data Persistence**: Portfolio data survives application restarts
 - **Responsive Design**: Works on desktop and mobile devices
+- **Privacy-First**: All data stored locally - no external servers
 
 ## 🚀 Quick Start
 
@@ -19,21 +20,20 @@ A client-side portfolio management application that processes Excel files from b
    cd portfolio-viewer-ui
    ```
 
-2. **Start local server**
+2. **Start the server**
    ```bash
-   # Using Python
-   python -m http.server 8000
+   # Install dependencies
+   npm install
    
-   # Using Node.js
-   npx serve .
-   
-   # Using PHP
-   php -S localhost:8000
+   # Start the Node.js server with SQLite support
+   npm start
+   # or
+   node server.js
    ```
 
 3. **Open in browser**
    ```
-   http://localhost:8000
+   http://localhost:3000
    ```
 
 ## 📁 Project Structure
@@ -41,9 +41,12 @@ A client-side portfolio management application that processes Excel files from b
 ```
 portfolio-viewer-ui/
 ├── index.html              # Main application entry point
+├── server.js               # Node.js Express server with API endpoints
+├── package.json            # Dependencies and scripts
 ├── css/
 │   ├── main.css            # Core styles and theme
-│   └── components.css      # Component-specific styles
+│   ├── components.css      # Component-specific styles
+│   └── responsive.css      # Mobile-first responsive design
 ├── js/
 │   ├── components/
 │   │   ├── upload.js       # File upload & preview component
@@ -52,12 +55,17 @@ portfolio-viewer-ui/
 │   ├── data/
 │   │   ├── fileProcessor.js           # Generic Excel file processor
 │   │   ├── specificFileProcessor.js  # Broker-specific logic
-│   │   ├── portfolioStoreMemory.js   # In-memory data store
-│   │   └── csvGenerator.js           # Unified CSV generation
+│   │   ├── portfolioStore.js         # SQLite-backed data store
+│   │   └── csvGenerator.js           # CSV export functionality
 │   ├── router.js           # Client-side routing
 │   └── main.js            # Application initialization
-├── sample-files/          # Example Excel files for testing
-└── db/                   # Generated CSV database (gitignored)
+├── server/
+│   ├── sqliteManager.js    # SQLite database operations
+│   └── migrationManager.js # Database schema migrations
+├── db/
+│   ├── portfolio.db        # SQLite database file
+│   └── migrations/         # Database schema version files
+└── sample-files/          # Example Excel files for testing
 ```
 
 ## 🔧 Supported File Formats
@@ -91,6 +99,25 @@ portfolio-viewer-ui/
 - Mutual fund distribution (grouped by fund families)
 - Dynamic color palette for multiple items
 
+## 💾 Database & Storage
+
+### SQLite Database Schema
+```sql
+-- Portfolio metadata
+portfolios (id, broker, file_name, upload_date, holdings_count, total_value, total_investment, total_pnl)
+
+-- Individual holdings
+holdings (id, portfolio_id, company_name, symbol, quantity, avg_price, current_price, market_value, invested_value, pnl, pnl_percent, asset_type, broker)
+```
+
+### API Endpoints
+- `POST /api/portfolio/upload` - Upload and process Excel file
+- `GET /api/portfolio/list` - Get all portfolios
+- `GET /api/portfolio/:id/holdings` - Get holdings for specific portfolio
+- `DELETE /api/portfolio/:id` - Delete portfolio and its holdings
+- `GET /api/holdings/search` - Search holdings across all portfolios
+- `GET /api/export/csv` - Export all data as CSV
+
 ## 💾 Data Processing
 
 ### Business Logic
@@ -106,20 +133,44 @@ portfolio-viewer-ui/
 - Invested Value, Market Value, P&L, P&L%
 - AMC, ISIN, Sector, NAV Date, Last Updated
 
+## � Migration from CSV to SQLite
+
+The application supports automatic migration from the previous CSV-based storage:
+
+1. **Backward Compatibility**: Existing CSV files automatically imported to SQLite
+2. **Data Preservation**: All historical data preserved during migration
+3. **Zero Downtime**: Migration happens seamlessly on first startup
+4. **Rollback Support**: CSV export functionality maintained
+
 ## 🛡️ Privacy & Security
 
-- **Client-Side Only**: No data sent to external servers
-- **Memory Storage**: Data cleared when browser closes
-- **Local Processing**: Excel parsing done in browser
-- **No Tracking**: No analytics or user tracking
+- **Local Storage Only**: SQLite database stored locally in `/db` folder
+- **No External Servers**: All data processing happens on your machine
+- **No Cloud Sync**: Complete data privacy and control
+- **Portable Database**: Single file database can be backed up easily
 
 ## 🎨 Technical Stack
 
+- **Backend**: Node.js with Express server
+- **Database**: SQLite with better-sqlite3 driver
 - **Frontend**: Vanilla JavaScript (ES6+)
 - **Charts**: Chart.js for interactive visualizations
 - **Excel Processing**: SheetJS (XLSX library)
 - **Styling**: CSS3 with CSS Variables for theming
-- **Architecture**: Component-based SPA with client-side routing
+- **Architecture**: Component-based SPA with RESTful API
+
+## 📋 Dependencies
+
+```json
+{
+  "dependencies": {
+    "better-sqlite3": "^8.7.0",
+    "express": "^4.18.2",
+    "cors": "^2.8.5",
+    "multer": "^1.4.5"
+  }
+}
+```
 
 ## 📱 Browser Compatibility
 
